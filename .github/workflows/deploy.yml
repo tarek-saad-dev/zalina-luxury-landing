@@ -3,6 +3,11 @@ name: Deploy Zalina Luxury Landing
 on:
   push:
     branches: [main]
+    # Explicit policy and CI-only changes do not require an app restart.
+    paths-ignore:
+      - 'AGENTS.md'
+      - '.github/workflows/deploy.yml'
+      - '.github/workflows/verify-pr.yml'
   workflow_dispatch:
 
 concurrency:
